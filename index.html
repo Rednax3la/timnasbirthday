@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hey T — Happy Birthday</title>
+  <link rel="icon" href="https://i.ibb.co/SDyLqhjP/DSLA-34.jpg">
+  <style>
+    :root{--bg1:#e0f7fa; --bg2:#ffe0b2; --card:#ffffffcc; --text:#222; --accent:#5c6bc0}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:var(--text)}
+    .wrap{width:min(900px,94%); padding:22px; border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9)); box-shadow:0 10px 30px rgba(0,0,0,0.08); position:relative; overflow:hidden}
+    header{display:flex; gap:14px; align-items:center}
+    .avatar{width:84px;height:84px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f3f6ff); border:3px solid rgba(92,107,192,0.14)}
+    .avatar img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+    h1{font-size:clamp(20px,3vw,28px); margin:0}
+    p.lead{opacity:0.95; margin:8px 0 18px}
+    .card{padding:18px;border-radius:12px;background:var(--card); box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    .message{white-space:pre-wrap; font-size:16px; line-height:1.5}
+    footer{display:flex; gap:10px; margin-top:14px; align-items:center}
+    button{background:transparent;border:2px solid rgba(0,0,0,0.06); padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .accent{background:linear-gradient(90deg,var(--accent),#8e99f3); color:white; border:0}
+    .tiny{font-size:13px; opacity:0.8}
+    .controls{margin-left:auto; display:flex; gap:8px}
+    #confetti{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none}
+    body.dark{background:linear-gradient(135deg,#0b1226,#2b1f3a); color:#eee}
+    body.dark .wrap{background:linear-gradient(180deg,rgba(11,18,38,0.9),rgba(43,31,58,0.9))}
+    body.dark .card{background:rgba(255,255,255,0.03); box-shadow:0 6px 18px rgba(0,0,0,0.45)}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="true">
+        <img src="https://i.ibb.co/SDyLqhjP/DSLA-34.jpg" alt="fav">
+      </div>
+      <div>
+        <h1>Hey T</h1>
+        <p class="lead tiny">A small website surprise — made with care</p>
+      </div>
+      <div class="controls" aria-hidden="true">
+        <button id="confettiBtn">🎉 Celebrate</button>
+        <button id="chimeBtn">🔔 Chime</button>
+        <button id="themeBtn">🌙</button>
+        <button id="downloadBtn" class="accent">Download</button>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="message" id="messageArea">
+Hey T
+
+You didn't think I'd forget your birthday, did you?
+
+Happiest birthday to the girl who once served me tea. I can't shake that memory off — it might look like something simple to you but not even my sisters would do that unless they were forced to 😅
+
+As you turn on a new year, I pray that God helps you navigate this thing called life, and that your will and His be one. I hope you can be happier, with zero stress, and as successful as it gets.
+
+I hope one day you can look back and note down a plethora of achievements you have made and be proud of yourself. Whether or not graduation will be part of it is up to you, but really, it's not a must.
+
+Sorry if I implied it's your fault. What I didn't tell you is just how much I relate, and that just the day before I was caught for exam misconduct.💀 The person who caught me was a big fish in the school, and I'm still in deep trouble as we speak.
+
+Am I a cheater? No. I'm a nerd. But I took out my phone not because I lacked content, but just because I didn't believe in myself. Plus I was just as tired of uni too. Don't take consolation from me, I'm a bad example.😂 But I do hope you get motivated to push for your missing marks, because I'm not giving up myself.
+
+That being said, I hope you had a blast today. I'll just do a website this time, I hope it suffices.😁 Na uniitie sherehe next time. 🕺🏾
+
+Ciao
+      </div>
+
+      <div style="margin-top:12px; font-size:14px;">
+        <strong>Tip:</strong> Click <em>Download</em> to save this page as a single HTML file you can share.
+      </div>
+    </div>
+
+    <footer>
+      <div class="tiny">A birthday web surprise | Thoughtfully made.</div>
+      <div style="flex:1"></div>
+    </footer>
+  </div>
+
+  <script>
+    // canvas confetti
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    function resize(){canvas.width = document.documentElement.clientWidth; canvas.height = document.documentElement.clientHeight}
+    window.addEventListener('resize', resize); resize();
+    function makeConfetti(){
+      const pieces=[];
+      const colors=['#ff6b6b','#ffd166','#06d6a0','#4d96ff','#7c4dff'];
+      for(let i=0;i<120;i++){pieces.push({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,vy:1+Math.random()*4,size:6+Math.random()*8,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,vr:-3+Math.random()*6})}
+      let t=0; function anim(){ctx.clearRect(0,0,canvas.width,canvas.height); t++; for(const p of pieces){p.y += p.vy; p.x += Math.sin((p.y+p.rot)/30)*2; p.rot += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore()} if(t<260) requestAnimationFrame(anim);} anim();
+    }
+    document.getElementById('confettiBtn').addEventListener('click', ()=>{makeConfetti()});
+
+    // chime
+    const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    function chime(){const now=audioCtx.currentTime; const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.type='sine'; o.frequency.setValueAtTime(440,now); g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(0.18,now+0.02); o.connect(g); g.connect(audioCtx.destination); o.start(now); o.frequency.exponentialRampToValueAtTime(660,now+0.25); g.gain.exponentialRampToValueAtTime(0.001,now+1.6); o.stop(now+1.7);}    
+    document.getElementById('chimeBtn').addEventListener('click', ()=>{chime()});
+
+    // theme
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', ()=>{document.body.classList.toggle('dark'); themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'});
+
+    // download
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{ const html = '<!doctype html>\n' + document.documentElement.outerHTML; const blob = new Blob([html], {type:'text/html'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'Hey-T-Birthday.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+
+    // typing animation
+    const area = document.getElementById('messageArea'); const full = area.textContent; area.textContent = '';
+    let idx=0; function type(){ if(idx<=full.length){ area.textContent = full.slice(0, idx); idx++; setTimeout(type,7); } }
+    setTimeout(()=>{type(); makeConfetti();}, 600);
+  </script>
+</body>
+  </html>
+  
