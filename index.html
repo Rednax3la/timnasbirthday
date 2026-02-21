@@ -5,51 +5,326 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hey T — Happy Birthday</title>
   <link rel="icon" href="https://i.ibb.co/SDyLqhjP/DSLA-34.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <style>
-    :root{--bg1:#e0f7fa; --bg2:#ffe0b2; --card:#ffffffcc; --text:#222; --accent:#5c6bc0}
-    *{box-sizing:border-box}
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:var(--text)}
-    .wrap{width:min(900px,94%); padding:22px; border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.9)); box-shadow:0 10px 30px rgba(0,0,0,0.08); position:relative; overflow:hidden}
-    header{display:flex; gap:14px; align-items:center}
-    .avatar{width:84px;height:84px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f3f6ff); border:3px solid rgba(92,107,192,0.14)}
-    .avatar img{width:64px;height:64px;object-fit:cover;border-radius:10px}
-    h1{font-size:clamp(20px,3vw,28px); margin:0}
-    p.lead{opacity:0.95; margin:8px 0 18px}
-    .card{padding:18px;border-radius:12px;background:var(--card); box-shadow:0 6px 18px rgba(0,0,0,0.06)}
-    .message{white-space:pre-wrap; font-size:16px; line-height:1.5}
-    footer{display:flex; gap:10px; margin-top:14px; align-items:center}
-    button{background:transparent;border:2px solid rgba(0,0,0,0.06); padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
-    .accent{background:linear-gradient(90deg,var(--accent),#8e99f3); color:white; border:0}
-    .tiny{font-size:13px; opacity:0.8}
-    .controls{margin-left:auto; display:flex; gap:8px}
-    #confetti{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none}
-    body.dark{background:linear-gradient(135deg,#0b1226,#2b1f3a); color:#eee}
-    body.dark .wrap{background:linear-gradient(180deg,rgba(11,18,38,0.9),rgba(43,31,58,0.9))}
-    body.dark .card{background:rgba(255,255,255,0.03); box-shadow:0 6px 18px rgba(0,0,0,0.45)}
+    :root {
+      --bg1: #fde8c8;
+      --bg2: #fbc2c4;
+      --bg3: #c8def5;
+      --card: rgba(255,255,255,0.72);
+      --text: #2b1d0e;
+      --accent: #c0392b;
+      --accent2: #e67e22;
+      --border: rgba(192,57,43,0.18);
+      --shadow: rgba(43,29,14,0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px 0 40px;
+      background: var(--bg1);
+      background-image:
+        radial-gradient(ellipse at 10% 0%, #fde8c8 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 20%, #fbc2c4 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, #c8def5 0%, transparent 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* Grain overlay for texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 94%);
+      border-radius: var(--radius);
+      background: rgba(255,252,248,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 2px 0 rgba(255,255,255,0.9) inset,
+        0 20px 60px var(--shadow),
+        0 4px 12px rgba(192,57,43,0.06);
+      border: 1px solid rgba(255,220,180,0.6);
+      overflow: hidden;
+    }
+
+    /* Decorative top ribbon */
+    .ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent), #9b59b6, #3498db, var(--accent2));
+      background-size: 200% 100%;
+      animation: ribbonShift 4s linear infinite;
+    }
+    @keyframes ribbonShift {
+      from { background-position: 0% 0%; }
+      to   { background-position: 200% 0%; }
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 24px 28px 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .avatar-ring {
+      width: 80px; height: 80px;
+      border-radius: 14px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 4px 16px rgba(192,57,43,0.25);
+      flex-shrink: 0;
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+    }
+
+    .header-text h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .header-text h1 span {
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .lead {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 13.5px;
+      opacity: 0.65;
+      margin-top: 4px;
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 28px 0;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Lora', serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 30px;
+      border: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.7);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--shadow);
+      background: rgba(255,255,255,0.9);
+    }
+    button:active { transform: translateY(0); }
+
+    .btn-dl {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: white;
+      border: 0;
+      font-weight: 600;
+      box-shadow: 0 3px 10px rgba(192,57,43,0.3);
+      margin-left: auto;
+    }
+    .btn-dl:hover {
+      box-shadow: 0 6px 16px rgba(192,57,43,0.4);
+      background: linear-gradient(135deg, #d35400, #a93226);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      margin: 20px 28px 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(192,57,43,0.15), transparent);
+    }
+
+    /* ── CARD / MESSAGE ── */
+    .card {
+      margin: 20px 28px 0;
+      padding: 24px 26px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(255,220,180,0.5);
+      box-shadow: 0 2px 12px rgba(43,29,14,0.04), 0 1px 0 rgba(255,255,255,0.9) inset;
+      backdrop-filter: blur(8px);
+    }
+
+    .message {
+      white-space: pre-wrap;
+      font-family: 'Lora', serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: var(--text);
+      min-height: 40px;
+    }
+
+    /* Blinking cursor during typing */
+    .message::after {
+      content: '|';
+      animation: blink 0.7s step-end infinite;
+      color: var(--accent);
+    }
+    .message.done::after { display: none; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .tip {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(230, 126, 34, 0.08);
+      border-left: 3px solid var(--accent2);
+      font-size: 13px;
+      font-style: italic;
+      opacity: 0.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 16px 28px 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      opacity: 0.5;
+      font-style: italic;
+    }
+    footer::before {
+      content: '✦';
+      font-style: normal;
+      color: var(--accent2);
+    }
+
+    /* ── CANVAS ── */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── DARK MODE ── */
+    body.dark {
+      --bg1: #120a1e;
+      --bg2: #1e0a12;
+      --bg3: #0a121e;
+      --text: #f0e6d8;
+      --border: rgba(255,180,100,0.15);
+      --shadow: rgba(0,0,0,0.4);
+      --card: rgba(255,255,255,0.04);
+      background: #120a1e;
+      background-image:
+        radial-gradient(ellipse at 10% 0%, #1e0d2e 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 20%, #2e0d14 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, #0d1a2e 0%, transparent 60%);
+    }
+    body.dark .wrap {
+      background: rgba(20,12,30,0.92);
+      border-color: rgba(255,150,80,0.12);
+    }
+    body.dark .card {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,150,80,0.1);
+    }
+    body.dark button {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+    body.dark button:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    body.dark .tip {
+      background: rgba(230,126,34,0.12);
+    }
+
+    /* ── MOBILE TWEAKS ── */
+    @media (max-width: 480px) {
+      header { padding: 18px 18px 0; gap: 12px; }
+      .controls { padding: 12px 18px 0; }
+      .card { margin: 16px 18px 0; padding: 18px; }
+      .divider { margin: 16px 18px 0; }
+      footer { padding: 14px 18px 18px; }
+      .avatar-ring { width: 64px; height: 64px; border-radius: 11px; }
+      .avatar-ring img { border-radius: 8px; }
+      .btn-dl { margin-left: 0; }
+      .message { font-size: 14.5px; }
+    }
+
+    /* Entrance animation */
+    .wrap { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
   <canvas id="confetti"></canvas>
+
   <div class="wrap">
+    <div class="ribbon"></div>
+
     <header>
-      <div class="avatar" aria-hidden="true">
-        <img src="https://i.ibb.co/SDyLqhjP/DSLA-34.jpg" alt="fav">
+      <div class="avatar-ring">
+        <img src="https://i.ibb.co/SDyLqhjP/DSLA-34.jpg" alt="avatar">
       </div>
-      <div>
-        <h1>Hey T</h1>
-        <p class="lead tiny">A small website surprise — made with care</p>
-      </div>
-      <div class="controls" aria-hidden="true">
-        <button id="confettiBtn">🎉 Celebrate</button>
-        <button id="chimeBtn">🔔 Chime</button>
-        <button id="themeBtn">🌙</button>
-        <button id="downloadBtn" class="accent">Download</button>
+      <div class="header-text">
+        <h1>Hey <span>T</span> 🎂</h1>
+        <p class="lead">A little birthday surprise — made with care</p>
       </div>
     </header>
 
+    <div class="controls">
+      <button id="confettiBtn">🎉 Celebrate</button>
+      <button id="chimeBtn">🔔 Chime</button>
+      <button id="themeBtn">🌙 Dark</button>
+      <button id="downloadBtn" class="btn-dl">⬇ Download</button>
+    </div>
+
+    <div class="divider"></div>
+
     <div class="card">
-      <div class="message" id="messageArea">
-Hey T
+      <div class="message" id="messageArea">Hey T
 
 You didn't think I'd forget your birthday, did you?
 
@@ -65,51 +340,120 @@ Am I a cheater? No. I'm a nerd. But I took out my phone not because I lacked con
 
 That being said, I hope you had a blast today. I'll just do a website this time, I hope it suffices.😁 Na uniitie sherehe next time. 🕺🏾
 
-Ciao
-      </div>
+Ciao</div>
 
-      <div style="margin-top:12px; font-size:14px;">
-        <strong>Tip:</strong> Click <em>Download</em> to save this page as a single HTML file you can share.
+      <div class="tip">
+        💡 Click <strong>Download</strong> to save this page as a single HTML file you can keep forever.
       </div>
     </div>
 
-    <footer>
-      <div class="tiny">A birthday web surprise | Thoughtfully made.</div>
-      <div style="flex:1"></div>
-    </footer>
+    <footer>A birthday web surprise &nbsp;·&nbsp; Thoughtfully made.</footer>
   </div>
 
   <script>
-    // canvas confetti
+    // ── CONFETTI ──
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
-    function resize(){canvas.width = document.documentElement.clientWidth; canvas.height = document.documentElement.clientHeight}
-    window.addEventListener('resize', resize); resize();
-    function makeConfetti(){
-      const pieces=[];
-      const colors=['#ff6b6b','#ffd166','#06d6a0','#4d96ff','#7c4dff'];
-      for(let i=0;i<120;i++){pieces.push({x:Math.random()*canvas.width,y:Math.random()*-canvas.height,vy:1+Math.random()*4,size:6+Math.random()*8,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,vr:-3+Math.random()*6})}
-      let t=0; function anim(){ctx.clearRect(0,0,canvas.width,canvas.height); t++; for(const p of pieces){p.y += p.vy; p.x += Math.sin((p.y+p.rot)/30)*2; p.rot += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore()} if(t<260) requestAnimationFrame(anim);} anim();
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
     }
-    document.getElementById('confettiBtn').addEventListener('click', ()=>{makeConfetti()});
+    window.addEventListener('resize', resize); resize();
 
-    // chime
-    const audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-    function chime(){const now=audioCtx.currentTime; const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); o.type='sine'; o.frequency.setValueAtTime(440,now); g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(0.18,now+0.02); o.connect(g); g.connect(audioCtx.destination); o.start(now); o.frequency.exponentialRampToValueAtTime(660,now+0.25); g.gain.exponentialRampToValueAtTime(0.001,now+1.6); o.stop(now+1.7);}    
-    document.getElementById('chimeBtn').addEventListener('click', ()=>{chime()});
+    function makeConfetti() {
+      const pieces = [];
+      const colors = ['#ff6b6b','#ffd166','#06d6a0','#4d96ff','#ff9f43','#fd79a8','#a29bfe'];
+      for (let i = 0; i < 140; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.5 - 20,
+          vy: 1.5 + Math.random() * 4,
+          vx: -1 + Math.random() * 2,
+          size: 5 + Math.random() * 9,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vr: -4 + Math.random() * 8,
+          shape: Math.random() > 0.5 ? 'rect' : 'circle'
+        });
+      }
+      let t = 0;
+      function anim() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        t++;
+        for (const p of pieces) {
+          p.y += p.vy; p.x += p.vx + Math.sin((p.y + p.rot) / 28) * 1.2;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, 1 - t / 270);
+          if (p.shape === 'circle') {
+            ctx.beginPath(); ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          }
+          ctx.restore();
+        }
+        if (t < 280) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      anim();
+    }
+    document.getElementById('confettiBtn').addEventListener('click', makeConfetti);
 
-    // theme
+    // ── CHIME ──
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+    function chime() {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const now = audioCtx.currentTime;
+      [[440,0],[554,0.18],[660,0.36],[880,0.55]].forEach(([freq, delay]) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0, now + delay);
+        g.gain.linearRampToValueAtTime(0.12, now + delay + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, now + delay + 1.5);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + delay); o.stop(now + delay + 1.6);
+      });
+    }
+    document.getElementById('chimeBtn').addEventListener('click', chime);
+
+    // ── THEME ──
     const themeBtn = document.getElementById('themeBtn');
-    themeBtn.addEventListener('click', ()=>{document.body.classList.toggle('dark'); themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙'});
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const dark = document.body.classList.contains('dark');
+      themeBtn.textContent = dark ? '☀️ Light' : '🌙 Dark';
+    });
 
-    // download
-    document.getElementById('downloadBtn').addEventListener('click', ()=>{ const html = '<!doctype html>\n' + document.documentElement.outerHTML; const blob = new Blob([html], {type:'text/html'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'Hey-T-Birthday.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+    // ── DOWNLOAD ──
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Hey-T-Birthday.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
 
-    // typing animation
-    const area = document.getElementById('messageArea'); const full = area.textContent; area.textContent = '';
-    let idx=0; function type(){ if(idx<=full.length){ area.textContent = full.slice(0, idx); idx++; setTimeout(type,7); } }
-    setTimeout(()=>{type(); makeConfetti();}, 600);
+    // ── TYPING ANIMATION ──
+    const area = document.getElementById('messageArea');
+    const full = area.textContent.trim();
+    area.textContent = '';
+    let idx = 0;
+    function type() {
+      if (idx <= full.length) {
+        area.textContent = full.slice(0, idx++);
+        setTimeout(type, idx < 10 ? 30 : 8);
+      } else {
+        area.classList.add('done');
+      }
+    }
+    setTimeout(() => { type(); makeConfetti(); }, 700);
   </script>
 </body>
-  </html>
-  
+</html>
